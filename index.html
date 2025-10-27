@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hola Mag</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body style="
+    
+    background-image: url(https://media.istockphoto.com/id/1191251531/vector/seamless-pattern-with-red-hearts-romantic-creamy-peach-background-for-textile-wallpaper.jpg?s=612x612&w=0&k=20&c=RqOsWkdXpYGaLs6uJ8-7Z0MjfXlIY73--E_oTjW1ZcE=);
+    display: flex;
+    justify-content: space-around;
+
+">
+    <div style="
+    background-color: #ffffff99;
+    width: 80vw;
+    height: 100vh;
+">
+        <div class="jumbotron text-center">
+            <h1>Hola Mag :)</h1>
+            <h3>Vamos a darnos besitos?</h3>
+            <p>sin presion obvio</p>
+            <div class="row justify-content-around">
+
+                <button class="btn btn-danger" id="btn-no" style="
+                    width: 30%;
+                ">NO</button><button class="btn btn-primary " id="btn-si" type="button" style="
+                    width: 30%;
+                ">SI</button>
+            </div>
+            
+            <form  id="mensaje" class="row mt-3" style="display:none;" >
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label"><h3>Escribime algo lindo < 3 </h3></label>
+                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                </div>
+                <div class="row"> 
+                    <button class="btn btn-primary " id="btn-si" type="submit" style="
+                    width: 30%;
+                    margin-left: auto;
+                "> Mandame</button>
+                </div>
+            </form>
+            <a id="enviame" target="_blank"></a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script>
+        let whatsapp = "https://wa.me/2241563035/?text=";
+
+        function deshabilitarBoton() {
+            document.getElementById("btn-no").disabled = true;
+            alert("Opcion incorrecta, intenta de nuevo")
+        }
+        function habilitarWhatsapp(){
+            document.getElementById("mensaje").style.display = "flex";
+        }
+        document.getElementById("btn-no").addEventListener("click", deshabilitarBoton, false);
+
+        var btn_si = document.getElementById("btn-si").addEventListener("click", habilitarWhatsapp, false);
+
+        document.getElementById("mensaje").addEventListener('submit', function(event) {
+        var mensajito = document.getElementById("exampleFormControlTextarea1").value;
+
+        var link = document.getElementById("enviame");
+        link.href = whatsapp + mensajito
+        link.click();
+        });
+    </script>
+</body>
+
+</html>
